@@ -6,7 +6,7 @@
 <!-- Privacy lock: this page is not allowed to send anything to any server. -->
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-KRwuggCdKBem/RR0ldNPlHmwnyKIRNS2JJYVz1xB6IM='; img-src data: blob:; font-src data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-IGxVLwdsHJg6M0x4uqz8EYqv7chP5OZeFrXWDNo72zg='; img-src data: blob:; font-src data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#150d4f">
@@ -120,7 +120,7 @@ main>.seg,.pagehead .seg,main>nav.seg{border-color:var(--u-on-sky-soft)}
 .prio{border:2px solid var(--u-violet);border-radius:16px;padding:2px 8px;margin-bottom:6px}.prio .item{border:0}.prio .tt{font-size:1.18rem;font-weight:600}
 .cf{position:fixed;z-index:70;top:-14px;width:9px;height:14px;pointer-events:none;animation:conf 2.4s cubic-bezier(.3,.2,.7,1) forwards}@keyframes conf{to{transform:translate(var(--x),105vh) rotate(var(--t))}}
 input[type=color]{padding:5px!important;cursor:pointer}.arow{display:grid;grid-template-columns:36px 54px minmax(0,1fr) 44px;gap:8px;align-items:center}
-.ver{display:block;font:400 .875rem var(--body);color:var(--ink2);margin-top:2px}.mtop .ver{display:inline;margin-left:6px}
+
 .count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--u-violet);color:#fff;font:600 .9rem var(--body);vertical-align:middle}.nav .count{margin-left:auto}.bottom .nav{position:relative}.bottom .count{position:absolute;top:1px;left:calc(50% + 8px);min-width:22px;height:20px;padding:0 5px;font-size:.875rem}
 .news{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.news>div:first-child{flex:1 1 300px}
 .pendcard h3{margin:16px 0 8px}.pendcard .head{margin-bottom:0}.pendcard .head+h3{margin-top:12px}.pends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}.pend{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--u-line);background:#fff;border-radius:18px;padding:8px 14px;min-height:52px;font-weight:500;line-height:1.25;min-width:0}.pend:hover{background:var(--u-tint)}.pend i{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--u-ink);background:#fff;flex:none}.pend span{min-width:0;overflow-wrap:anywhere}.pend small{display:block;font-weight:400;color:var(--ink2);font-size:.9rem}.pend.late{border-color:var(--u-danger)}.pend.late small{color:var(--u-danger)}
@@ -507,7 +507,7 @@ const astro = '<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M16 48h32q8 
    Everything you type stays in this browser. Nothing is sent anywhere.
    Data: localStorage key "planner2027.data" (text), IndexedDB "planner2027" (photos).
    ============================================================ */
-const KEY = 'planner2027.data', YEAR = 2027, SCHEMA = 2, VERSION = 13;
+const KEY = 'planner2027.data', YEAR = 2027, SCHEMA = 2, VERSION = 14; /* for us only, not shown */
 
 /* ---------- small helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1177,7 +1177,7 @@ function pageSettings() {
   <section class="card stack"><h2>Reminders</h2>${sw('remind', 'Remind me what is pending')}<div class="two"><label class="f">First<input type="time" data-in="rtime" data-k="r1" value="${s.r1}"></label><label class="f">Second<input type="time" data-in="rtime" data-k="r2" value="${s.r2}"></label></div><p class="muted small">These show while the planner is open, even in another tab.</p>${canNotify() ? sw('notify', 'Also show device notifications') + (s.notify && Notification.permission !== 'granted' ? '<p class="small" style="color:var(--danger)">Your browser is blocking notifications for this page. Allow them in its site settings.</p>' : '') : '<p class="muted small">Device notifications need the planner on a web address, such as GitHub Pages.</p>'}<div>${btn('ics', 'Add reminders to my calendar', 'sec')}</div><p class="muted small">This saves a file for your phone or computer calendar. It rings at both times every day of 2027, even when the planner is closed, but it cannot know what is still pending.</p></section>
   <section class="card stack"><h2>Print</h2><p class="muted small">Opens your device’s print window. You can also save as PDF there.</p><div class="row">${btn('print', 'Today', 'sec', 'data-v="home"')}${btn('print', 'Habit month', 'sec', 'data-v="habits/month"')}${[['tasks', 'Tasks'], ['calendar', 'Calendar'], ['goals', 'Goals'], ['money', 'Money'], ['reviews/month', 'Monthly reset'], ['year', 'Year in dots']].map(x => btn('print', x[1], 'sec', `data-v="${x[0]}"`)).join('')}</div></section>
   ${lockCard()}${clearCard()}
-  <section class="card wide" id="howto"><h2 style="margin-bottom:8px">How to use</h2>${GUIDE.map(([h, xs], i) => `<details ${i ? '' : 'open'}><summary>${h}</summary><ol>${xs.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</section></div><p class="muted small" style="margin-top:16px;text-align:center">My 2027 Life Planner, version ${VERSION}</p>`;
+  <section class="card wide" id="howto"><h2 style="margin-bottom:8px">How to use</h2>${GUIDE.map(([h, xs], i) => `<details ${i ? '' : 'open'}><summary>${h}</summary><ol>${xs.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</section></div>`;
 }
 const GUIDE = [
   ['Your first five minutes', ['Look through <b>Habits</b>. The main ones are already there. Change or delete any, and find more in <b>Library</b>.', 'Go to <b>Home</b> and write up to three things for today. The first is your priority.', 'Tick each habit under <b>Today’s habits</b> when you have done it.', 'At night, write one line about the day.']],
@@ -1197,7 +1197,7 @@ const GUIDE = [
   ['On an iPhone', ['Open your link in <b>Safari</b>.', 'Before you type anything, tap <b>Share</b>, then <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.', 'From then on, open the planner only from that icon. Safari and the icon keep separate copies, and Safari may clear its copy after seven days without a visit.', 'Already have entries elsewhere? Save a backup there, then choose <b>Restore from a file</b> here.', 'When you save a backup from the icon, choose <b>Save to Files</b>.']],
   ['On Android', ['Open your link in <b>Chrome</b>.', 'Open the menu with three dots and choose <b>Add to Home screen</b>.', 'The icon and Chrome share one copy, so either opens the same planner.', 'Backup files go to your <b>Downloads</b> folder.', 'Clearing Chrome’s site data erases the planner, so keep a backup.']],
   ['Log out, PIN and clear memory', ['<b>Log out</b> closes the planner and keeps everything. It is in the menu and in Settings.', 'Set a <b>PIN</b> in Settings to keep others out. It is a screen lock, not encryption.', 'With a PIN, the planner also locks after 5 minutes in the background.', 'A forgotten PIN cannot be recovered. You would clear the planner and restore a backup file, so save one regularly.', '<b>Clear memory</b> in Settings deletes everything saved in this browser. It cannot be undone.']],
-  ['Backups and moving devices', ['Each browser keeps its own separate copy. Your laptop and phone do not sync.', 'To move, choose <b>Save a backup file</b> on one device, then <b>Restore from a file</b> on the other. Restoring replaces what is there.', 'Clearing your browser’s site data erases the planner, and some browsers clear sites you have not opened for a while. Save a backup every week.', 'When you get a new version of the planner, save a backup first. Then replace the old file with the new one, with the same name in the same place.']]];
+  ['Backups and moving devices', ['Each browser keeps its own separate copy. Your laptop and phone do not sync.', 'To move, choose <b>Save a backup file</b> on one device, then <b>Restore from a file</b> on the other. Restoring replaces what is there.', 'Clearing your browser’s site data erases the planner, and some browsers clear sites you have not opened for a while. Save a backup every week.', 'Before you replace the planner file with a newer one, save a backup. Give the new file the same name and put it in the same place.']]];
 const faceHTML = () => mascotURL ? `<img src="${mascotURL}" alt="Your mascot" style="width:100%;height:100%;object-fit:contain">` : astro;
 function guideHTML() {
   if (!S.settings.guide) return '';
@@ -1233,7 +1233,7 @@ const keyOf = e => e && e.id ? '#' + e.id : e && e.dataset && e.dataset.bind ? `
 let turned = false;
 function render() { try { draw(); } catch (e) { console.error(e); trouble(); } }
 function trouble() {
-  root.innerHTML = `<main id="welcome"><div class="card"><h1>This page could not be shown</h1><p>Your entries are still saved in this browser. Save a backup file before you try anything else.</p>${btn('export', 'Save a backup file')}<button type="button" class="btn sec" data-act="home">Go to Home</button><label class="btn sec">Restore from a file<input type="file" class="sr" accept=".json,application/json" data-in="import"></label><p class="muted small" style="text-align:center">Version ${VERSION}</p></div></main>`;
+  root.innerHTML = `<main id="welcome"><div class="card"><h1>This page could not be shown</h1><p>Your entries are still saved in this browser. Save a backup file before you try anything else.</p>${btn('export', 'Save a backup file')}<button type="button" class="btn sec" data-act="home">Go to Home</button><label class="btn sec">Restore from a file<input type="file" class="sr" accept=".json,application/json" data-in="import"></label></div></main>`;
 }
 function draw() {
   applyLook();
@@ -1242,8 +1242,8 @@ function draw() {
   navCount = pending().n;
   const f = keyOf(document.activeElement), sc = $$('[data-scroll]').map(e => [e.dataset.scroll, e.scrollLeft]), y = scrollY;
   const page = PAGE[ui.page]();
-  root.innerHTML = `<div id="app"><div class="side noprint"><div class="brand">${logo}<span>My 2027<br>Life Planner<small class="ver">Version ${VERSION}</small></span></div><button type="button" class="btn" data-act="quick">${ic('plus')}Quick add<kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd></button><nav aria-label="Main">${GROUPS.map(([g, ks]) => `<h2>${g}</h2>${ks.filter(pageOn).map(nav).join('')}`).join('')}<button type="button" class="nav" data-act="logout">${ic('logout')}<span>Log out</span></button></nav>${guideHTML()}</div>
-  <div style="min-width:0"><header class="mtop"><span>My 2027 Life Planner <small class="ver">Version ${VERSION}</small></span><a class="ib" href="#settings" aria-label="Settings">${ic('settings')}</a></header><main tabindex="-1" class="${turned ? 'turn' : ''}">
+  root.innerHTML = `<div id="app"><div class="side noprint"><div class="brand">${logo}<span>My 2027<br>Life Planner</span></div><button type="button" class="btn" data-act="quick">${ic('plus')}Quick add<kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd></button><nav aria-label="Main">${GROUPS.map(([g, ks]) => `<h2>${g}</h2>${ks.filter(pageOn).map(nav).join('')}`).join('')}<button type="button" class="nav" data-act="logout">${ic('logout')}<span>Log out</span></button></nav>${guideHTML()}</div>
+  <div style="min-width:0"><header class="mtop"><span>My 2027 Life Planner</span><a class="ib" href="#settings" aria-label="Settings">${ic('settings')}</a></header><main tabindex="-1" class="${turned ? 'turn' : ''}">
   ${storageOk ? '' : '<div class="banner" role="alert"><span><b>This browser is not saving your planner.</b> It may be in private mode or out of space. Save a backup file before you close it.</span></div>'}
   ${hasExample() ? `<div class="banner"><span><b>You are looking at an example.</b> Example items carry a dashed “Example” label.</span>${btn('delExample', 'Delete the example', 'sec')}</div>` : ''}
   ${page}${guideHTML()}</main></div>
@@ -1256,7 +1256,7 @@ function draw() {
 const welcomeHTML = () => `<main id="welcome"><form class="card" data-submit="welcome"><div class="wc">${['mercury', 'venus', 'earth', 'mars', 'jupiter', 'uranus', 'neptune'].map(k => `<span class="u-planet u-${k}" aria-hidden="true"></span>`).join('')}</div><div><h1>Your 2027 starts here</h1><p class="muted" style="margin-top:8px">Each part of your life is a planet. Finish its day and it lights up. Everything you write stays on this device.</p></div>
   ${isIphone && !fromHome() && /^http/.test(location.protocol) ? '<p class="plan"><b>On an iPhone, do this first:</b> tap Share, then Add to Home Screen, and open the planner from its icon. Entries typed here in Safari do not move to the icon.</p>' : ''}<label class="f">What is your first name?<input name="name" maxlength="60" autocomplete="given-name"></label><label class="f">Your word for the year<input name="word" maxlength="40" autocomplete="off"><small>One word to come back to, like a compass. You can change it later.</small></label>
   <div class="stack" style="gap:8px"><button class="btn" value="ready">Start with ready-made habits</button><button class="btn sec" value="empty">Start empty</button><button class="btn sec" value="example">Look around an example first</button><p class="muted small" style="text-align:center">Example items are clearly marked, and one button deletes them all.</p></div>
-  <label class="btn ghost">I have a backup file<input type="file" class="sr" accept=".json,application/json" data-in="import"></label><p class="muted small" style="text-align:center">Version ${VERSION}</p></form></main>`;
+  <label class="btn ghost">I have a backup file<input type="file" class="sr" accept=".json,application/json" data-in="import"></label></form></main>`;
 
 /* ---------- pop-ups ---------- */
 let toastT;
@@ -1354,7 +1354,7 @@ async function importBackup(file) {
   let b, data, photos; if (file.size > 3e8) { toast('That file is too large to be a planner backup.'); return; }
   try {
     b = JSON.parse(await file.text()); if (b.app !== 'my-2027-life-planner' || !b.data || typeof b.data !== 'object') throw 0;
-    if (b.format > 1 || b.data.v > SCHEMA) { ask('This backup is from a newer planner', 'Open it with the newer version of the planner file instead, so nothing gets lost.', 'OK', closeSheet); return; }
+    if (b.format > 1 || b.data.v > SCHEMA) { ask('This backup is from a newer planner', 'Open it with the newer planner instead, so nothing gets lost.', 'OK', closeSheet); return; }
     data = normalize(b.data); data.welcomed = true;
     photos = list(b.photos).map(({data: d, ...p}) => ({...p, id: safeId(p.id), type: RASTER.includes(p.type) ? p.type : 'image/png', buf: unb64(d)}));
   } catch (e) { toast('That file is not a planner backup, or it is damaged. Nothing was changed.', null, 8000); return; }
@@ -2338,7 +2338,7 @@ async function tryPin(pin) {
   lock.bad++; if (lock.bad % 5 === 0) lock.until = Date.now() + Math.min(36e5, 3e4 * 4 ** (lock.bad / 5 - 1)); saveLock(); return lock.until > Date.now() ? 'Too many tries. Wait ' + waitFor(lock.until - Date.now()) + ' and try again.' : 'That PIN is not right.';
 }
 const lockHTML = () => `<main id="welcome"><form class="card" id="lock" data-submit="unlock">${logo.replace('<svg', '<svg class="lk"')}<div><h1>You are logged out</h1><p class="muted" style="margin-top:8px">Your planner is saved on this device.</p></div>
-  ${hasPin() ? `<label class="f">Your PIN${pinBox('pin', 'current-password', true)}</label><p class="small" id="pinmsg" role="alert" style="color:var(--danger)"></p>` : ''}<button class="btn">${hasPin() ? 'Log in' : 'Open my planner'}</button>${hasPin() ? btn('forgot', 'Forgot my PIN', 'ghost') : ''}<p class="muted small" style="text-align:center">My 2027 Life Planner, version ${VERSION}</p></form></main>`;
+  ${hasPin() ? `<label class="f">Your PIN${pinBox('pin', 'current-password', true)}</label><p class="small" id="pinmsg" role="alert" style="color:var(--danger)"></p>` : ''}<button class="btn">${hasPin() ? 'Log in' : 'Open my planner'}</button>${hasPin() ? btn('forgot', 'Forgot my PIN', 'ghost') : ''}<p class="muted small" style="text-align:center">My 2027 Life Planner</p></form></main>`;
 const pinBox = (name, auto, focus) => `<input name="${name}" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="${auto}" title="4 to 8 digits" ${focus ? 'autofocus' : ''}>`;
 function showLock() { if ($('#lock')) return; closeSheet(); hideToast(); document.title = 'My 2027 Life Planner'; root.innerHTML = lockHTML(); const i = $('#lock input'); if (i) i.focus(); }
 function logOut() { flushTyping(); closeSheet(); undoState = null; hideToast(); lock = {...readLock(), on: true}; shut = true; isOpen(false); saveLock(); render(); scrollTo(0, 0); }
@@ -2348,7 +2348,7 @@ const lockCard = () => `<section class="card stack" id="lockcard"><h2>Log out an
 const clearCard = () => `<section class="card stack"><h2>Clear memory</h2>${hasExample() ? `<p class="muted small">Example items are marked “Example”. Removing them leaves your own entries alone.</p><div>${btn('delExample', 'Delete the example', 'sec')}</div>` : ''}<p class="muted small">Deletes everything the planner has saved in this browser, photos and PIN included, and starts again from the first screen.</p><div>${btn('wipe', 'Clear memory', 'danger')}</div></section>`;
 function clearSheet(forgot) {
   const c = [[S.habits.length, 'habit'], [S.tasks.length, 'task'], [S.events.length, 'event'], [S.goals.length, 'goal'], [S.notes.length, 'note']].filter(x => x[0]).map(x => plural(...x)), m = S.txns.length;
-  openSheet(`<form class="sheet" data-submit="clearAll">${sheetHead(forgot ? 'Forgot your PIN?' : 'Clear memory?')}${forgot ? '<p>The PIN cannot be recovered. To get back in, clear the planner. Then choose “I have a backup file” on the first screen if you have saved one.</p><p class="small muted">A new backup cannot be made here, because it would get around your PIN.</p>' : `<p>This deletes your whole planner from this browser${c.length || m ? ': ' + [...c, m && 'money ' + (m === 1 ? 'entry' : 'entries')].filter(Boolean).join(', ') : ''}, and everything else, photos and PIN included.</p><p class="small muted">Backup files you have already saved stay where they are. Older versions of the planner opened from this browser may share the same memory, so they are cleared too.</p><div>${btn('export', 'Save a backup first', 'sec')}</div>`}<label class="tog"><input type="checkbox" name="sure" required>I understand this cannot be undone</label><div class="foot">${btn('close', 'Cancel', 'ghost')}<button class="btn danger">Clear memory</button></div></form>`);
+  openSheet(`<form class="sheet" data-submit="clearAll">${sheetHead(forgot ? 'Forgot your PIN?' : 'Clear memory?')}${forgot ? '<p>The PIN cannot be recovered. To get back in, clear the planner. Then choose “I have a backup file” on the first screen if you have saved one.</p><p class="small muted">A new backup cannot be made here, because it would get around your PIN.</p>' : `<p>This deletes your whole planner from this browser${c.length || m ? ': ' + [...c, m && 'money ' + (m === 1 ? 'entry' : 'entries')].filter(Boolean).join(', ') : ''}, and everything else, photos and PIN included.</p><p class="small muted">Backup files you have already saved stay where they are. Older copies of the planner opened from this browser may share the same memory, so they are cleared too.</p><div>${btn('export', 'Save a backup first', 'sec')}</div>`}<label class="tog"><input type="checkbox" name="sure" required>I understand this cannot be undone</label><div class="foot">${btn('close', 'Cancel', 'ghost')}<button class="btn danger">Clear memory</button></div></form>`);
 }
 async function clearAll() {
   flushTyping(); let photosLeft = false; try { await DB.replace([]); } catch (e) { photosLeft = true; }
